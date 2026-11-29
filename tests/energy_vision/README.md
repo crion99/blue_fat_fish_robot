@@ -137,6 +137,34 @@ ros2 run energy_vision pose_aim_node
   ros2 topic echo /rune/state --field targets   # 真值，仅调试对照，不要进提交逻辑
   ```
 
+## 第 1 部分：待激活 / 已激活（active 类）
+
+仿真里两种灯态是**物理区分**的（`RobominiSim.cc` 里 `radialOn = pending`、`tangentialOn = pending || active`）：
+
+| 灯态 | 亮几根 | 对应类别 |
+| --- | --- | --- |
+| 待激活 pending | 4 根（径向 2 + 切向 2） | `pending` (0) |
+| 已激活 active | 2 根（只切向） | `active` (1) |
+
+**当前包内模型只训了 1 类（pending）**，所以 `[P1]` 里 `active=` 恒为 0。要交第 1 部分有两条路：
+
+**A. 补标 + 重训（推荐，能交满分）**
+
+1. labelImg 打开 `dataset/images/train`，在**亮 2 根灯条**的靶上画框，类别 `active`（原 `pending` 框别动）；
+2. `dataset/data.yaml` 已经是两类配置；
+3. `python3 scripts/train_yolo.py --data dataset/data.yaml --epochs 60`；
+4. 用新 `best.pt` 替换 `models/rune_best.pt`。
+
+**B. 用 HSV 链路演示第 1 部分（不用标注）**
+
+`light_detector` 按“4 根=待激活 / 2 根=已激活”直接区分，画面里标 `Pending`/`Active`：
+
+```bash
+ros2 run energy_vision light_detector
+```
+
+> 注意 `light_detector` 与 `yolo_target_node` 都会发 `/vision/pending_target_pose`，**不要同时开**。
+
 ## YOLO 方案（可选，替换灯条检测）
 
 当 HSV + 几何配对在遮挡/合并灯条下不稳时，可用一个小 YOLO 直接检测“待激活/已激活”靶板。
