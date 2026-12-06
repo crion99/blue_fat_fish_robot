@@ -137,5 +137,6 @@ install(DIRECTORY models DESTINATION share/${PROJECT_NAME})
 install(PROGRAMS scripts/collect_frames.py DESTINATION lib/${PROJECT_NAME} RENAME collect_frames)
 install(PROGRAMS scripts/train_yolo.py DESTINATION lib/${PROJECT_NAME} RENAME train_yolo)
 install(PROGRAMS scripts/yolo_target_node.py DESTINATION lib/${PROJECT_NAME} RENAME yolo_target_node)
+install(PROGRAMS scripts/camera_bridge.py DESTINATION lib/${PROJECT_NAME} RENAME camera_bridge)
 
 ament_package()

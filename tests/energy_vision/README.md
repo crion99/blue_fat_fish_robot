@@ -26,6 +26,40 @@
 （`geometry_msgs/PoseStamped`，`position.x/y/z` 即靶心在相机光轴系的 右/下/前 坐标，米），
 内部完成 相机系→云台系 变换、枪口偏移修正、重力补偿、旋转靶提前量，再按仿真接口发 `/vision_to_gimbal`。
 
+## 实机相机接入（MaixCAM2 / USB）
+
+仿真用的是 `/camera/image_raw`，实机只要把真实相机也发到这个话题，**下游全部不用改**：
+
+```bash
+# A. MaixCAM2 推流（未标定：按视场角自动估算内参）
+ros2 launch energy_vision camera_real.launch.py \
+  source:=rtsp://<MaixCAM2-IP>:8554/live hfov_deg:=70.0
+
+# B. 已标定
+ros2 launch energy_vision camera_real.launch.py \
+  source:=rtsp://<MaixCAM2-IP>:8554/live calib_file:=$HOME/ost.yaml
+
+# C. USB 摄像头 / MaixCAM2 的 UVC 模式
+ros2 launch energy_vision camera_real.launch.py source:=0
+
+# 连检测+瞄准一起起
+ros2 launch energy_vision camera_real.launch.py source:=0 use_detector:=true
+```
+
+**标定**（想要准确角度才需要；只做第 2 部分演示可以不标）：
+
+```bash
+ros2 run camera_calibration cameracalibrator --size 8x6 --square 0.025 \
+  image:=/camera/image_raw camera:=/camera
+# 窗口里点 CALIBRATE -> SAVE，得到 ost.yaml，再用 -p calib_file:=<路径>
+```
+
+不标定时 `camera_bridge` 会按 `fx = (w/2)/tan(hfov/2)` 生成内参，
+角度可能有几个百分点误差，但足以让检测和显示先跑起来。
+
+> ⚠️ 注意：`yolo_target_node` 在 `camera_info` 里 `fx<=0` 时会**静默不工作**，
+> 所以一定要用 `camera_bridge`（它总会发有效内参），不要直接订阅没内参的裸相机。
+
 ## 考核四部分的“显示”在哪
 
 跑 `ros2 launch energy_vision energy_vision.launch.py` 后，**一个窗口就能看到四部分的证据**：
