@@ -1,4 +1,4 @@
-# 完整测试流程（中期考核 算法第 1–4 部分）
+﻿# 完整测试流程（中期考核 算法第 1–4 部分）
 
 > 假设：Ubuntu 24.04 + ROS 2 Jazzy + Gazebo Harmonic 已装好，仿真在 `~/projects/robomini_sim`。
 > 下面路径按此写死，实际路径不同就替换。
@@ -9,7 +9,7 @@
 
 ```bash
 # 首次：把算法包软链进仿真工作区（只做一次）
-ln -s "$(pwd)/tests/energy_vision" ~/projects/robomini_sim/ros2_ws/src/energy_vision
+ln -s "$(pwd)/algorithm/energy_vision" ~/projects/robomini_sim/ros2_ws/src/energy_vision
 
 # 每次改代码后重编
 cd ~/projects/robomini_sim

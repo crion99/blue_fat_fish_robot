@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+﻿cmake_minimum_required(VERSION 3.8)
 
 project(energy_vision)
 
@@ -63,7 +63,7 @@ ament_target_dependencies(pose_feedback_diagnostic
 )
 
 add_executable(joint_state_adapter src/joint_state_adapter.cpp)
-target_include_directories(joint_state_adapter PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../../gz_plugins/src")
+target_include_directories(joint_state_adapter PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/third_party")
 ament_target_dependencies(joint_state_adapter rclcpp sensor_msgs std_msgs)
 
 # Aiming: target -> yaw/pitch
@@ -90,7 +90,7 @@ target_link_libraries(aim_node
 )
 
 add_executable(aim_follower src/aim_follower.cpp)
-target_include_directories(aim_follower PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../../gz_plugins/src")
+target_include_directories(aim_follower PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/third_party")
 ament_target_dependencies(aim_follower rclcpp std_msgs)
 
 # Aiming: 靶心位姿 -> 瞄准转角（第三部分，对接 /vision_to_gimbal）

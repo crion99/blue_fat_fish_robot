@@ -1,4 +1,4 @@
-# energy_vision（蓝胖鱼算法 ROS 2 包）
+﻿# energy_vision（蓝胖鱼算法 ROS 2 包）
 
 对接 [robomini_sim](https://github.com/tianze-dev/robomini_sim)（Gazebo Harmonic + ROS 2 Jazzy）。
 本包实现中期考核第 1–3 部分，第四部分只需在第 3 部分基础上加开火与提前量。
@@ -110,7 +110,7 @@ ros2 launch energy_vision energy_vision.launch.py
 
 ```bash
 # 1) 把本包软链进仿真工作区（不改仿真仓库本身）
-ln -s "$(pwd)/tests/energy_vision" algorithm/robomini_sim/ros2_ws/src/energy_vision
+ln -s "$(pwd)/algorithm/energy_vision" algorithm/robomini_sim/ros2_ws/src/energy_vision
 
 # 2) 构建仿真（含接口）+ 本包
 cd algorithm/robomini_sim && ./scripts/build.sh
@@ -214,7 +214,7 @@ ros2 run energy_vision light_detector
 直接重训：
 
 ```bash
-cd tests/energy_vision
+cd algorithm/energy_vision
 python3 scripts/train_yolo.py --data dataset/data.yaml --epochs 60
 ```
 

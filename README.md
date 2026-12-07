@@ -36,7 +36,11 @@ git switch -c <方向>/<任务>        # 例如 elec/remote-unpack
 ├── mechanical/             # 机械：兑矿车、固定发射架、CAD 与加工图纸
 ├── electrical/             # 电控：遥控解包、串口、舵机/电机控制与整车联调
 ├── algorithm/              # 算法：相机、灯效识别、位姿解算与仿真击打
-├── tests/                  # 跨方向测试方案、测试记录与数据
+│   ├── energy_vision/      # ROS 2 算法包（可直接拷进仿真工作区构建运行）
+│   ├── cpp/                # 纯 C++17 核心 + ctest 自检（无 ROS 依赖）
+│   ├── docs/               # 技术文档；实测记录在 docs/records/
+│   └── robomini_sim/       # 第三方仿真平台（单独 clone，不入库）
+├── tests/                  # 跨方向测试记录规范
 ├── media/                  # 过程照片、演示视频与截图（photos/、demo/、screenshots/）
 ├── submission/             # 中期考核最终提交材料
 ├── .github/                # Pull Request 模板

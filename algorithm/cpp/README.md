@@ -1,4 +1,4 @@
-# 算法 C++ 工程（中期考核第 1–3 部分）
+﻿# 算法 C++ 工程（中期考核第 1–3 部分）
 
 Ubuntu 20.04+ / 22.04，C++17，依赖 OpenCV 4（`core imgproc highgui videoio imgcodecs`）。
 
@@ -40,7 +40,7 @@ ctest --test-dir build --output-on-failure     # 1、3 两部分的算法冒烟�
 ```
 
 画面上的方框与 `ACTIVE/INACTIVE xx%` 就是标注结果；CSV 每帧一行，用于统计准确率、
-切换延迟与空场景误检。填 `tests/2026-11-25_算法_第一部分_灯效识别实测记录模板.md`。
+切换延迟与空场景误检。填 `algorithm/docs/records/2026-11-25_算法_第一部分_灯效识别实测记录模板.md`。
 
 **第 3 部分（位姿与瞄准）**
 
@@ -51,7 +51,7 @@ ctest --test-dir build --output-on-failure     # 1、3 两部分的算法冒烟�
 按 `p` 进入点选模式，依次点靶面 4 个角（左上→右上→右下→左下），画面显示位姿 RMSE、
 距离、`Δyaw/Δpitch` 以及一行 `AIM,...` 串口报文。误差验证按
 `algorithm/docs/03-靶位姿解算与瞄准转角.md` 的 3.7.2 做（卷尺 + 量角器 + 激光笔），
-记录填 `tests/2026-11-25_算法_第三部分_位姿与瞄准实测记录模板.md`。
+记录填 `algorithm/docs/records/2026-11-25_算法_第三部分_位姿与瞄准实测记录模板.md`。
 
 ## 参数标定顺序（很重要）
 
