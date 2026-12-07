@@ -8,17 +8,45 @@
 | --- | --- | --- | --- |
 | 1 | 展示视频 | ☐ 待录 | 按四部分各录一段，见下方“视频脚本” |
 | 2 | 技术文档 | ☑ 初稿 | [`algorithm/docs/04-中期考核算法技术文档.md`](../../algorithm/docs/04-中期考核算法技术文档.md)（导出 PDF 后提交） |
-| 3 | 相关代码 | ☑ | `tests/energy_vision/`（ROS 2 包）+ `algorithm/cpp/`（纯 C++ 核心） |
-| 4 | Git 仓库地址 | ☑ | <https://github.com/crion99/blue_fat_fish_robot>（公开） |
+| 3 | 相关代码 | ☑ | `algorithm/energy_vision/`（ROS 2 包）+ `algorithm/cpp/`（纯 C++ 核心） |
+| 4 | Git 仓库地址 | ☑ | 见下方「仓库说明」 |
+
+## 仓库说明（电控与视觉分开建仓）
+
+按组长要求，**电控和视觉分开放**。本方向的做法：
+
+| 仓库 | 用途 | 地址 |
+| --- | --- | --- |
+| 团队主仓 | 三个方向的协作与完整历史 | <https://github.com/crion99/blue_fat_fish_robot> |
+| **视觉独立仓** | 只含算法内容（根目录即 `README.md` / `energy_vision/` / `cpp/` / `docs/`） | 待创建，内容为主仓的 `algorithm-standalone` 分支 |
+
+**首次创建**（GitHub 上先建空仓库，不要勾选 README）：
+
+```bash
+cd ~/blue_fat_fish_robot
+git fetch origin algorithm-standalone
+git push https://github.com/<账号>/<视觉仓名>.git algorithm-standalone:main
+```
+
+**后续同步**（主仓改完后执行一次）：
+
+```bash
+cd ~/blue_fat_fish_robot
+git subtree split --prefix=algorithm -b algorithm-standalone
+git push https://github.com/<账号>/<视觉仓名>.git algorithm-standalone:main
+```
+
+> 视觉仓是由 `algorithm/` 子树生成的快照，**开发仍在主仓进行**，
+> 每次提交前同步一次即可；这样电控代码与视觉代码互不可见。
 
 ## 配套证据（不单独提交，供文档引用）
 
 | 材料 | 位置 |
 | --- | --- |
-| 第一部分 实测记录 | [`tests/2026-11-29_算法_第一部分_灯效识别实测记录.md`](../../tests/2026-11-29_算法_第一部分_灯效识别实测记录.md) |
-| 第三部分 实测记录 | [`tests/2026-11-29_算法_第三部分_位姿与瞄准实测记录.md`](../../tests/2026-11-29_算法_第三部分_位姿与瞄准实测记录.md) |
+| 第一部分 实测记录 | [`algorithm/docs/records/2026-11-29_算法_第一部分_灯效识别实测记录.md`](../../algorithm/docs/records/2026-11-29_算法_第一部分_灯效识别实测记录.md) |
+| 第三部分 实测记录 | [`algorithm/docs/records/2026-11-29_算法_第三部分_位姿与瞄准实测记录.md`](../../algorithm/docs/records/2026-11-29_算法_第三部分_位姿与瞄准实测记录.md) |
 | 第三部分 技术推导 | [`algorithm/docs/03-靶位姿解算与瞄准转角.md`](../../algorithm/docs/03-靶位姿解算与瞄准转角.md) |
-| 操作手册 | [`tests/energy_vision/README.md`](../../tests/energy_vision/README.md) |
+| 操作手册 | [`algorithm/energy_vision/README.md`](../../algorithm/energy_vision/README.md) |
 
 ## 视频脚本（建议 4 段，每段 20~40 s）
 
