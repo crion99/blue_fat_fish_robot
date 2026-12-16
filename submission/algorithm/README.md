@@ -9,35 +9,14 @@
 | 1 | 展示视频 | ☐ 待录 | 按四部分各录一段，见下方“视频脚本” |
 | 2 | 技术文档 | ☑ 初稿 | [`algorithm/docs/04-中期考核算法技术文档.md`](../../algorithm/docs/04-中期考核算法技术文档.md)（导出 PDF 后提交） |
 | 3 | 相关代码 | ☑ | `algorithm/energy_vision/`（ROS 2 包）+ `algorithm/cpp/`（纯 C++ 核心） |
-| 4 | Git 仓库地址 | ☑ | 见下方「仓库说明」 |
+| 4 | Git 仓库地址 | ☑ | <https://github.com/crion99/blue_fat_fish_robot>（视觉方向独立仓库） |
 
-## 仓库说明（电控与视觉分开建仓）
+## 仓库说明
 
-按组长要求，**电控和视觉分开放**。本方向的做法：
+按组长要求，**电控与视觉分开建仓**。本仓库即**算法（视觉）方向独立仓库**：
 
-| 仓库 | 用途 | 地址 |
-| --- | --- | --- |
-| 团队主仓 | 三个方向的协作与完整历史 | <https://github.com/crion99/blue_fat_fish_robot> |
-| **视觉独立仓** | 只含算法内容（根目录即 `README.md` / `energy_vision/` / `cpp/` / `docs/`） | 待创建，内容为主仓的 `algorithm-standalone` 分支 |
-
-**首次创建**（GitHub 上先建空仓库，不要勾选 README）：
-
-```bash
-cd ~/blue_fat_fish_robot
-git fetch origin algorithm-standalone
-git push https://github.com/<账号>/<视觉仓名>.git algorithm-standalone:main
-```
-
-**后续同步**（主仓改完后执行一次）：
-
-```bash
-cd ~/blue_fat_fish_robot
-git subtree split --prefix=algorithm -b algorithm-standalone
-git push https://github.com/<账号>/<视觉仓名>.git algorithm-standalone:main
-```
-
-> 视觉仓是由 `algorithm/` 子树生成的快照，**开发仍在主仓进行**，
-> 每次提交前同步一次即可；这样电控代码与视觉代码互不可见。
+- 只保留算法内容：`algorithm/`（代码、模型、数据集、文档）+ `submission/algorithm/`（提交材料）
+- 机械、电控等其它方向的目录已移除
 
 ## 配套证据（不单独提交，供文档引用）
 
