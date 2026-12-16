@@ -6,8 +6,8 @@
 
 | # | 材料 | 状态 | 位置 / 说明 |
 | --- | --- | --- | --- |
-| 1 | 展示视频 | ☐ 待录 | 按四部分各录一段，见下方“视频脚本” |
-| 2 | 技术文档 | ☑ 初稿 | [`algorithm/docs/04-中期考核算法技术文档.md`](../../algorithm/docs/04-中期考核算法技术文档.md)（导出 PDF 后提交） |
+| 1 | 展示视频 | ☑ 已录 | 四部分各一段；另建议补 `random_fixed` 与 `big` 两个阶段 |
+| 2 | 技术文档 | ☑ 已定稿 | [`submission/algorithm/中期技术文档.pdf`](中期技术文档.pdf)（9 页，可直接提交） |
 | 3 | 相关代码 | ☑ | `algorithm/energy_vision/`（ROS 2 包）+ `algorithm/cpp/`（纯 C++ 核心） |
 | 4 | Git 仓库地址 | ☑ | <https://github.com/crion99/blue_fat_fish_robot>（视觉方向独立仓库） |
 
