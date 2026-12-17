@@ -12,7 +12,6 @@
 algorithm/
 ├── README.md                              # 本文件
 ├── docs/
-│   ├── 03-靶位姿解算与瞄准转角.md           # 第三部分：坐标/公式/误差推导
 │   ├── 04-中期考核算法技术文档.md           # 中期验收总文档
 │   └── records/                           # 实测记录表（第一、第三部分）
 ├── energy_vision/                         # ★ ROS 2 算法包（可直接拷进仿真工作区）
@@ -39,7 +38,7 @@ algorithm/
 | --- | --- | --- | --- |
 | 1 | 识别待激活/已激活并标注 | `energy_vision/scripts/yolo_target_node.py`（YOLO，两类）<br>`energy_vision/src/light_detector.cpp`（HSV 备用） | `/vision/rune_states`、`/vision/yolo_debug` 的 `[P1]` |
 | 2 | 相机调用与实时显示 | `energy_vision/src/camera_node.cpp`<br>`energy_vision/scripts/camera_bridge.py`（实机） | `/camera/image_raw` 窗口 |
-| 3 | **位姿解算 + 瞄准转角** | **`energy_vision/src/pose_aim_node.cpp`**<br>`energy_vision/scripts/yolo_target_node.py`（出位姿）<br>`docs/03-靶位姿解算与瞄准转角.md`（推导） | `/vision_to_gimbal` 的 yaw/pitch；`/vision/yolo_debug` 的 `[P3]` |
+| 3 | **位姿解算 + 瞄准转角** | **`energy_vision/src/pose_aim_node.cpp`**<br>`energy_vision/scripts/yolo_target_node.py`（出位姿） | `/vision_to_gimbal` 的 yaw/pitch；`/vision/yolo_debug` 的 `[P3]` |
 | 4 | 各阶段击打 | `pose_aim_node.cpp` 的 `fire_mode` | `/rune/hit`、`/score` |
 
 > “算角度”不是单独一个节点，而是分三段：
@@ -100,4 +99,4 @@ ros2 run rqt_image_view rqt_image_view /vision/yolo_debug
 - **检测有两条路**：HSV 灯条法（无依赖、易调）与 YOLO（鲁棒、需训练）。
   两者输出同一话题格式，下游完全复用。
 - **稳定性是主要工作量**：输入低通 + alpha-beta 滤波 + 限速 + 死区 + 目标连续性锁定，
-  详见技术文档第 6 章。
+  详见技术文档第 5 章。

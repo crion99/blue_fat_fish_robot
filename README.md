@@ -21,7 +21,6 @@ ROBOMINI 2027 机甲杯 · 中期考核　｜　仓库：<https://github.com/cri
 │   ├── README.md                 # 算法方向总览（文件↔任务对照）
 │   ├── energy_vision/            # ★ ROS 2 算法包（可直接拷进仿真工作区）
 │   └── docs/
-│       ├── 03-靶位姿解算与瞄准转角.md
 │       ├── 04-中期考核算法技术文档.md
 │       └── records/              # 第一、第三部分实测记录
 └── submission/algorithm/         # 中期提交材料（技术文档 PDF）
@@ -54,7 +53,6 @@ ros2 run rqt_image_view rqt_image_view /vision/yolo_debug
 | --- | --- |
 | [`algorithm/README.md`](algorithm/README.md) | 算法方向总览、考核任务与实现对照 |
 | [`algorithm/energy_vision/README.md`](algorithm/energy_vision/README.md) | 算法包操作手册（节点、话题、参数、YOLO、实机相机） |
-| [`algorithm/docs/03-靶位姿解算与瞄准转角.md`](algorithm/docs/03-靶位姿解算与瞄准转角.md) | 第三部分技术推导 |
 | [`algorithm/docs/04-中期考核算法技术文档.md`](algorithm/docs/04-中期考核算法技术文档.md) | 中期验收技术文档 |
 
 ## 关键指标（实测）
