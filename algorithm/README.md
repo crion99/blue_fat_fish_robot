@@ -5,7 +5,6 @@
 代码分两块：
 
 - **ROS 2 算法包** [`energy_vision/`](energy_vision/README.md)：直接对接仿真，负责识别、位姿、瞄准、开火；
-- **纯 C++ 核心** [`cpp/`](cpp/README.md)：不依赖 ROS，可单独编译 + `ctest` 自检数学与误差。
 
 ## 目录
 
@@ -31,13 +30,6 @@ algorithm/
 │   ├── dataset/                           # 330 张标注数据（264 训练 / 66 验证）
 │   ├── launch/                            # energy_vision / camera_real / camera_fk
 │   └── src/third_party/json_lite.hh       # 自带依赖，不引用仿真源码树
-├── cpp/                                   # 纯 C++17 核心 + 自检
-│   ├── include/bff/aim.hpp                # ★ 瞄准数学（角度解算）
-│   ├── include/bff/pnp.hpp / camera.hpp   # 位姿解算
-│   ├── include/bff/rune_detector.hpp      # HSV 灯效识别
-│   ├── apps/live_view.cpp                 # 单机实时显示
-│   ├── apps/pose_selftest.cpp             # 第三部分蒙特卡洛
-│   └── apps/rune_selftest.cpp             # 第一部分合成评估
 └── robomini_sim/                          # 第三方仿真平台（单独 clone，不入库）
 ```
 
@@ -47,7 +39,7 @@ algorithm/
 | --- | --- | --- | --- |
 | 1 | 识别待激活/已激活并标注 | `energy_vision/scripts/yolo_target_node.py`（YOLO，两类）<br>`energy_vision/src/light_detector.cpp`（HSV 备用） | `/vision/rune_states`、`/vision/yolo_debug` 的 `[P1]` |
 | 2 | 相机调用与实时显示 | `energy_vision/src/camera_node.cpp`<br>`energy_vision/scripts/camera_bridge.py`（实机） | `/camera/image_raw` 窗口 |
-| 3 | **位姿解算 + 瞄准转角** | **`energy_vision/src/pose_aim_node.cpp`**<br>`energy_vision/scripts/yolo_target_node.py`（出位姿）<br>`cpp/include/bff/aim.hpp`（核心数学）<br>`docs/03-靶位姿解算与瞄准转角.md`（推导） | `/vision_to_gimbal` 的 yaw/pitch；`/vision/yolo_debug` 的 `[P3]` |
+| 3 | **位姿解算 + 瞄准转角** | **`energy_vision/src/pose_aim_node.cpp`**<br>`energy_vision/scripts/yolo_target_node.py`（出位姿）<br>`docs/03-靶位姿解算与瞄准转角.md`（推导） | `/vision_to_gimbal` 的 yaw/pitch；`/vision/yolo_debug` 的 `[P3]` |
 | 4 | 各阶段击打 | `pose_aim_node.cpp` 的 `fire_mode` | `/rune/hit`、`/score` |
 
 > “算角度”不是单独一个节点，而是分三段：
@@ -87,12 +79,13 @@ sudo apt install -y ros-jazzy-cv-bridge ros-jazzy-tf2 ros-jazzy-tf2-ros \
 ## 快速开始
 
 ```bash
-# 纯 C++ 核心（无需 ROS）
-sudo apt install -y build-essential cmake libopencv-dev
-cmake -S algorithm/cpp -B build && cmake --build build -j
-ctest --test-dir build --output-on-failure
+# 1) 软链进仿真工作区并编译
+ln -sfn "$(pwd)/algorithm/energy_vision" algorithm/robomini_sim/ros2_ws/src/energy_vision
+cd algorithm/robomini_sim/ros2_ws
+colcon build --symlink-install --packages-select robomini_interfaces energy_vision
+source install/setup.bash
 
-# 仿真 + 算法
+# 2) 跑仿真 + 算法
 ros2 launch robomini_sim sim.launch.py side:=blue control_mode:=auto gui:=true
 ros2 launch energy_vision energy_vision.launch.py        # 检测+瞄准+开火 一条命令
 ros2 run rqt_image_view rqt_image_view /vision/yolo_debug
@@ -109,4 +102,3 @@ ros2 run rqt_image_view rqt_image_view /vision/yolo_debug
   两者输出同一话题格式，下游完全复用。
 - **稳定性是主要工作量**：输入低通 + alpha-beta 滤波 + 限速 + 死区 + 目标连续性锁定，
   详见技术文档第 6 章。
-- **纯 C++ 核心**可脱离 ROS 单独验证数学与误差，`ctest` 覆盖 PnP、瞄准闭环与灯效识别。

@@ -10,7 +10,7 @@ ROBOMINI 2027 机甲杯 · 中期考核　｜　仓库：<https://github.com/cri
 | --- | --- | --- | --- |
 | 1 | 识别待激活 / 已激活灯效并标注 | `algorithm/energy_vision/scripts/yolo_target_node.py`（YOLOv8n 两类）<br>`algorithm/energy_vision/src/light_detector.cpp`（HSV 备用） | `/vision/rune_states`、`/vision/yolo_debug` 的 `[P1]` |
 | 2 | 调用相机并实时显示 | `algorithm/energy_vision/src/camera_node.cpp`<br>`algorithm/energy_vision/scripts/camera_bridge.py`（实机相机） | `/camera/image_raw` 窗口 |
-| 3 | 靶位姿与瞄准转角 | `algorithm/energy_vision/src/pose_aim_node.cpp`（核心解算）<br>`algorithm/cpp/include/bff/aim.hpp`（纯数学） | `/vision_to_gimbal`、`/vision/yolo_debug` 的 `[P3]` |
+| 3 | 靶位姿与瞄准转角 | `algorithm/energy_vision/src/pose_aim_node.cpp`（核心解算）<br>`algorithm/energy_vision/scripts/yolo_target_node.py`（出位姿） | `/vision_to_gimbal`、`/vision/yolo_debug` 的 `[P3]` |
 | 4 | 各阶段击打 | `pose_aim_node` 的 `fire_mode` | `/rune/hit`、`/score` |
 
 ## 目录
@@ -20,7 +20,6 @@ ROBOMINI 2027 机甲杯 · 中期考核　｜　仓库：<https://github.com/cri
 ├── algorithm/
 │   ├── README.md                 # 算法方向总览（文件↔任务对照）
 │   ├── energy_vision/            # ★ ROS 2 算法包（可直接拷进仿真工作区）
-│   ├── cpp/                      # 纯 C++17 核心 + ctest 自检（无 ROS 依赖）
 │   └── docs/
 │       ├── 03-靶位姿解算与瞄准转角.md
 │       ├── 04-中期考核算法技术文档.md
@@ -47,9 +46,6 @@ ros2 launch robomini_sim sim.launch.py side:=blue control_mode:=auto gui:=true
 ros2 launch energy_vision energy_vision.launch.py      # 检测+瞄准+开火
 ros2 run rqt_image_view rqt_image_view /vision/yolo_debug
 
-# 4) 纯 C++ 核心自检（无需 ROS）
-cmake -S algorithm/cpp -B build && cmake --build build -j
-ctest --test-dir build --output-on-failure
 ```
 
 ## 文档索引
