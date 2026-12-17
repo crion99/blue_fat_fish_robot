@@ -29,6 +29,8 @@
 namespace energy_vision
 {
 namespace {
+constexpr double kDeg2Rad = M_PI / 180.0;
+
 double wrapAngle(double a)
 {
   a = std::fmod(a + M_PI, 2.0 * M_PI);
