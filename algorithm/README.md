@@ -91,8 +91,7 @@ ros2 launch energy_vision energy_vision.launch.py        # 检测+瞄准+开火 
 ros2 run rqt_image_view rqt_image_view /vision/yolo_debug
 ```
 
-完整操作手册见 [`energy_vision/README.md`](energy_vision/README.md)，
-端到端测试步骤见 [`energy_vision/TESTING.md`](energy_vision/TESTING.md)。
+完整操作手册见 [`energy_vision/README.md`](energy_vision/README.md)。
 
 ## 设计要点
 

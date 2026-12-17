@@ -1,4 +1,4 @@
-﻿# energy_vision（蓝胖鱼算法 ROS 2 包）
+﻿# energy_vision（蓝色大肥鱼算法 ROS 2 包）
 
 对接 [robomini_sim](https://github.com/tianze-dev/robomini_sim)（Gazebo Harmonic + ROS 2 Jazzy）。
 本包实现中期考核第 1–3 部分，第四部分只需在第 3 部分基础上加开火与提前量。
